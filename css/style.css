@@ -30,6 +30,11 @@ body {
     padding-top: 80px; 
 }
 
+/* Offset anchor jumps so content clears the fixed navbar */
+section[id], footer[id] {
+    scroll-margin-top: 96px;
+}
+
 /* Accent color for supported controls */
 input, select, textarea, progress, meter {
     accent-color: var(--primary-color);
@@ -166,53 +171,59 @@ input, select, textarea, progress, meter {
    ========================================================================== */
 
 header {
-    position: relative; /* for the overlay to position correctly */
-    z-index: 1; /* Ensures header content is above the overlay */
-    
+    position: relative;
+    z-index: 1;
+
     /* --- Banner Background Image --- */
-    background-image: url('../assets/images/Coggins_Creations_LLC_CoverPhoto.png'); 
-    background-size: 100% auto;
-    background-position: center; 
+    background-image: url('../assets/images/Coggins_Creations_LLC_CoverPhoto.png');
+    background-size: cover;
+    background-position: center;
     background-repeat: no-repeat;
+    border-radius: 12px;
+    overflow: hidden;
 
     /* --- Spacing & Alignment using FLEXBOX --- */
-    display: flex;              /* Turns the header into a flex container */
-    justify-content: center;    /* Horizontally centers the content */
-    align-items: flex-end;      /* Vertically aligns the content to the BOTTOM */
-    
-    /* Use a simple padding to create space from the edges */
-    padding: 2rem 1rem; 
-    margin-bottom: 40px; 
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 260px;
+    padding: 3rem 1.5rem;
+    margin-bottom: 40px;
 }
 
 header::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(10, 25, 41, 0.6); /* Dark blue overlay with 70% opacity. */
-    z-index: -1; /* Places the overlay behind the header text */
+    inset: 0;
+    background: linear-gradient(to top, rgba(10, 25, 41, 0.85), rgba(10, 25, 41, 0.55));
+    z-index: -1;
 }
 
 header h1 {
     font-size: 3rem;
     font-weight: 700;
-    color: #ffffff; 
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     margin: 0;
 }
 
 header h2 {
     font-size: 1.25rem;
     font-weight: 400;
-    color: #ffffff; 
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     margin-top: 10px;
+}
+
+.theme-dark header h1,
+.theme-dark header h2 {
+    color: #ffffff;
 }
 
 .hero-cta {
     margin-top: 18px;
     display: flex;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
@@ -261,6 +272,24 @@ header h2 {
 }
 
 .btn-link:hover { color: #004494; }
+
+/* Dark mode contrast fixes for light-blue primary buttons/links */
+.theme-dark .btn-primary,
+.theme-dark .btn-resume-desktop,
+.theme-dark .nav-resume-mobile .btn-resume {
+    color: #0b1523;
+}
+
+.theme-dark .btn-resume-desktop:hover,
+.theme-dark .nav-resume-mobile .btn-resume:hover {
+    background-color: #9ec5fe;
+    color: #0b1523;
+}
+
+.theme-dark .btn-link:hover,
+.theme-dark .contact-links a:hover {
+    color: #9ec5fe;
+}
 
 /* ==========================================================================
    6. Card Components (Projects, Certs, Work)
@@ -417,6 +446,26 @@ header h2 {
 }
 
 .skill-category li:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.theme-dark .skill-category li:hover {
+    color: #0b1523;
+}
+
+/* Progressive enhancement: parent styling with :has() */
+@supports(selector(:has(*))) {
+    .skill-category:has(li:hover) {
+        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+}
+
+/* ==========================================================================
+   8. Project Case Study Page
+tegory li:hover {
     background-color: var(--primary-color);
     color: #fff;
 }
