@@ -3,6 +3,9 @@
    ========================================================================== */
 
 .playground-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     margin-bottom: 50px;
 }
@@ -14,20 +17,13 @@
 
 .playground-header p {
     font-size: 1.1em;
-    color: #ffffff !important;
+    color: #ffffff;
     max-width: 600px;
     margin: 0 auto;
 }
 
-/* Ensure playground header text is always readable */
-header.playground-header p,
-.playground-header p {
-    color: #ffffff !important;
-}
-
-.theme-dark header.playground-header p,
 .theme-dark .playground-header p {
-    color: #cfd6df !important;
+    color: #cfd6df;
 }
 
 .playground-card {
@@ -44,16 +40,18 @@ header.playground-header p,
     border-color: #22324a;
 }
 
-.playground-card h3 {
+.playground-card h2 {
     border-bottom: none;
     padding-bottom: 0;
+    margin-top: 0;
     margin-bottom: 5px;
+    font-size: 1.5em;
 }
 
-.playground-card h4 {
+.playground-card h3 {
     margin-top: 0;
     margin-bottom: 15px;
-    font-size: 1.2em;
+    font-size: 1.15em;
 }
 
 .card-description {
@@ -90,6 +88,11 @@ header.playground-header p,
     box-sizing: border-box;
 }
 
+.theme-dark .calculator-inputs input {
+    background-color: #0f1b2d;
+    color: var(--secondary-color);
+}
+
 .calculator-inputs button {
     width: 100%;
     padding: 15px;
@@ -105,6 +108,18 @@ header.playground-header p,
 
 .calculator-inputs button:hover {
     background-color: #004494;
+}
+
+.theme-dark .calculator-inputs button,
+.theme-dark #cg-add-option-btn,
+.theme-dark .cg-view-toggle.active {
+    color: #0b1523;
+}
+
+.theme-dark .calculator-inputs button:hover,
+.theme-dark #cg-add-option-btn:hover {
+    background-color: #9ec5fe;
+    color: #0b1523;
 }
 
 .calculator-results {
@@ -153,8 +168,6 @@ header.playground-header p,
     color: var(--secondary-color);
 }
 
-.theme-dark .scores { color: var(--secondary-color); }
-
 .scores span {
     margin: 0 15px;
 }
@@ -170,10 +183,13 @@ header.playground-header p,
     width: 100px;
     height: 100px;
     background-color: #e9ecef;
+    border: none;
+    padding: 0;
     border-radius: 8px;
     display: flex;
     justify-content: center;
     align-items: center;
+    font-family: inherit;
     font-size: 3.5em;
     font-weight: bold;
     cursor: pointer;
@@ -188,10 +204,12 @@ header.playground-header p,
 .theme-dark .tictactoe-board .cell:hover { background-color: #22324a; }
 
 .cell.x { color: #d9534f; }
-.cell.o { color: #0056b3; }
+.cell.o { color: var(--primary-color); }
 
 .tictactoe-controls {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 15px;
 }
 
@@ -211,6 +229,16 @@ header.playground-header p,
     background-color: #343a40;
 }
 
+.theme-dark .tictactoe-controls button {
+    background-color: #1c2c45;
+    color: var(--secondary-color);
+    border: 1px solid #2c4160;
+}
+
+.theme-dark .tictactoe-controls button:hover {
+    background-color: #2a3f5f;
+}
+
 
 /* ==========================================================================
    4. ChoiceGrid Decision Maker Styles
@@ -220,6 +248,81 @@ header.playground-header p,
     display: flex;
     flex-direction: column;
     gap: 24px;
+}
+
+.choicegrid-container .hidden {
+    display: none;
+}
+
+.cg-setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.cg-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.cg-input-row input[type="text"] {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.cg-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.cg-criteria-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.cg-total-weight {
+    font-weight: 700;
+}
+
+#cg-total-weight {
+    font-size: 1.125rem;
+    margin-left: 6px;
+}
+
+.cg-table-wrapper {
+    overflow-x: auto;
+}
+
+#cg-winner-display {
+    text-align: center;
+    background-color: #d1e7dd;
+    color: #0f5132;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.theme-dark #cg-winner-display {
+    background-color: #123326;
+    color: #a3e6c5;
+}
+
+.cg-view-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
 }
 
 /* General inputs and buttons */
@@ -252,6 +355,7 @@ header.playground-header p,
 #cg-add-option-btn {
     background-color: var(--primary-color);
     color: white;
+    flex-shrink: 0;
 }
 #cg-add-option-btn:hover {
     background-color: #004494;
@@ -274,21 +378,37 @@ header.playground-header p,
 /* List items for options and criteria */
 .list-item, .criterion-item {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
     background-color: #f8f9fa;
-    padding: 8px;
+    padding: 8px 10px;
     border-radius: 6px;
 }
 
 .theme-dark .list-item, .theme-dark .criterion-item { background-color: #0f1b2d; }
 
-.list-item span, .criterion-item input[type="text"] {
-    flex-grow: 1;
+.list-item span {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.criterion-item input[type="text"] {
+    width: auto;
+    flex: 1 1 130px;
+    min-width: 0;
 }
 
 .criterion-item input[type="range"] {
-    flex-grow: 2;
+    flex: 1 1 100px;
+    min-width: 80px;
+}
+
+.criterion-weight-label {
+    min-width: 3.25ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
 }
 
 .delete-btn {
@@ -299,6 +419,7 @@ header.playground-header p,
     font-weight: bold;
     cursor: pointer;
     padding: 0 5px;
+    line-height: 1;
 }
 .delete-btn:hover {
     color: #c9302c;
@@ -306,6 +427,9 @@ header.playground-header p,
 
 /* Scoring Table */
 #cg-scoring-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
     margin-top: 10px;
 }
 #cg-scoring-table th, #cg-scoring-table td {
@@ -318,7 +442,7 @@ header.playground-header p,
 
 .theme-dark #cg-scoring-table thead { background-color: #0f1b2d; }
 #cg-scoring-table input {
-    width: 60px;
+    width: 64px;
     text-align: center;
 }
 
@@ -327,17 +451,17 @@ header.playground-header p,
     background-color: #e9ecef;
     color: #343a40;
 }
+.theme-dark .cg-view-toggle {
+    background-color: #1c2c45;
+    color: #cfd6df;
+}
 .cg-view-toggle.active {
     background-color: var(--primary-color);
     color: white;
 }
 #cg-treemap-svg {
     width: 100%;
-}
-
-/* Hide/Show Views */
-.cg-view-content.hidden {
-    display: none;
+    display: block;
 }
 
 /* ==========================================================================
@@ -345,8 +469,12 @@ header.playground-header p,
    ========================================================================== */
 
 @media (max-width: 768px) {
-    .choicegrid-container .grid {
+    .cg-setup-grid {
         grid-template-columns: 1fr;
+    }
+
+    .playground-card {
+        padding: 20px;
     }
 }
 

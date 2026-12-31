@@ -16,6 +16,12 @@
     <title>Project: Video Compressor GUI - Andrew Coggins</title>
     <meta name="description" content="Video Compressor GUI case study by Andrew Coggins: features and how to use.">
     <meta name="author" content="Andrew Coggins">
+    <link rel="canonical" href="https://acoggins2022.github.io/project-compressor.html">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/favicon-16x16.png">
+    <link rel="manifest" href="assets/logo/site.webmanifest">
 
     <!-- Stylesheets & Fonts -->
     <link rel="stylesheet" href="css/style.css">
@@ -28,17 +34,19 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <!-- ============================================= -->
     <!-- Navigation Bar                                -->
     <!-- ============================================= -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="60" height="60" loading="lazy" decoding="async">
+            <a href="index.html" class="nav-logo" aria-label="Andrew Coggins — Home">
+                <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="51" height="60" loading="lazy" decoding="async">
             </a>
 
             <!-- Hamburger button for mobile -->
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <span class="hamburger"></span>
             </button>   
 
@@ -50,20 +58,20 @@
                 <li><a href="index.html#contact">Contact</a></li>
                 <!-- Resume button for mobile menu -->
                 <li class="nav-resume-mobile">
-                    <a href="assets/Andrew_Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
+                    <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
                 </li>
             </ul>
             
             <!-- Resume button for desktop -->
-            <a href="assets/Andrew_Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
-            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <i class="fas fa-moon"></i>
+            <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
+            <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
     <!-- Main Page Content -->
-    <div class="container">
+    <main class="container" id="main-content">
 
         <!-- ============================================= -->
         <!-- Project Header                              -->
@@ -79,57 +87,52 @@
         <section id="project-details">
             <div class="project-card">
                 <div class="project-details-section">
-                    <h4>Project Goal</h4>
+                    <h2>Project Goal</h2>
                     <p>This was a personal project I created to deepen my understanding of GUI development with Python and to learn how to integrate powerful command-line tools like FFmpeg into a user-friendly application. The goal was to build a standalone executable that could run on Windows without requiring any external installations.</p>
                 </div>
 
-            <img src="assets/screenshot.png" alt="Screenshot of the Video Compressor Application" class="project-image" loading="lazy" decoding="async" width="700" height="394">
+                <img src="assets/screenshot.png" alt="Screenshot of the Video Compressor GUI desktop window showing file selection and FFmpeg compression settings" class="project-image" loading="lazy" decoding="async" width="826" height="883">
 
                 <div class="project-details-section">
-                    <h4>Key Features</h4>
+                    <h2>Key Features</h2>
                     <ul>
                         <li><strong>Easy to Use:</strong> A clean graphical interface built with Tkinter for selecting input files and output locations.</li>
                         <li><strong>Customizable Compression:</strong> Users can adjust video quality (CRF), resolution, and audio bitrate to meet their specific needs.</li>
                         <li><strong>Speed Control:</strong> The application exposes FFmpeg's encoding presets to allow users to balance compression speed and final file size.</li>
-                        <li><strong>Standalone Application:</strong> Packaged into a single `.exe` file that runs on Windows without needing Python or FFmpeg installed separately.</li>
+                        <li><strong>Standalone Application:</strong> Packaged into a single <code>.exe</code> file that runs on Windows without needing Python or FFmpeg installed separately.</li>
                     </ul>
                 </div>
 
                 <div class="project-details-section">
-                    <h4>How to Use</h4>
-                    <p>The application is available for download on the project's GitHub page. Simply download the `VideoCompressor.exe` file from the latest release and run it. No installation is needed!</p>
+                    <h2>How to Use</h2>
+                    <p>The application is available for download on the project's GitHub page. Simply download the <code>VideoCompressor.exe</code> file from the latest release and run it. No installation is needed!</p>
                 </div>
 
                 <div class="tech-tags">
                     <span>Python</span><span>Tkinter</span><span>FFmpeg</span>
                 </div>
-                 <a href="https://github.com/acoggins2022/Python-Video-Compressor" target="_blank" class="btn-link" style="margin-top: 25px;">View on GitHub &rarr;</a>
+                <a href="https://github.com/acoggins2022/Python-Video-Compressor" target="_blank" rel="noopener noreferrer" class="btn-link" style="margin-top: 25px;">View on GitHub &rarr;</a>
             </div>
         </section>
-    </div>
+    </main>
 
     <footer id="contact">
-        <h3>Contact Me</h3>
+        <h2>Contact Me</h2>
         <p>I'm currently seeking new opportunities. Please feel free to reach out!</p>
         <div class="contact-links">
-            <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope"></i> Cogginsx64@gmail.com</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://github.com/acoggins2022" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank"><i class="fas fa-info-circle"></i> Indeed</a>
-            <p class="privacy-notice">
-            This site uses Google Analytics to understand traffic. No personal data is stored.
-            </p>
+            <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Cogginsx64@gmail.com</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://github.com/acoggins2022" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
         </div>
+        <p class="privacy-notice">
+            This site uses Google Analytics to understand traffic. No personal data is stored.
+        </p>
     </footer>
 
     <script src="js/script.js" defer></script>
 </body>
 </html>
-
-
-
-
-
