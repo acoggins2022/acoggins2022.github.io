@@ -131,6 +131,9 @@ function handleScrollFadeAnimation() {
  * Highlights active section (including footer #contact) in the nav as you scroll.
  */
 function handleSectionHighlighting() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    if (currentPage !== 'index.html') return;
+
     const sections = document.querySelectorAll('section[id], footer[id]');
     const navLinks = document.querySelectorAll('.nav-links a');
     if (sections.length === 0 || navLinks.length === 0) return;
@@ -169,7 +172,12 @@ function handleThemeToggle() {
     const toggle = document.querySelector('.theme-toggle');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    const saved = localStorage.getItem('theme');
+    let saved = null;
+    try {
+        saved = localStorage.getItem('theme');
+    } catch {
+        saved = null;
+    }
     const initialTheme = saved || (prefersDark ? 'dark' : 'light');
     if (initialTheme === 'dark') {
         root.classList.add('theme-dark');
@@ -189,7 +197,11 @@ function handleThemeToggle() {
     toggle.addEventListener('click', () => {
         root.classList.toggle('theme-dark');
         const isDark = root.classList.contains('theme-dark');
-        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch {
+            // Ignore storage errors in restricted browsing contexts
+        }
         updateIcon();
     });
 }
