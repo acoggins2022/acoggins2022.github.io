@@ -82,8 +82,9 @@ function handleActiveNavLinks() {
     const navLinks = document.querySelectorAll('.nav-links a');
 
     navLinks.forEach(link => {
-        const linkPage = (link.getAttribute('href') || '').split('/').pop();
-        if (linkPage === currentPage) {
+        const href = link.getAttribute('href') || '';
+        const linkPage = href.split('#')[0].split('/').pop();
+        if (linkPage === currentPage && !href.includes('#')) {
             link.classList.add('active');
             link.setAttribute('aria-current', 'page');
         }
@@ -97,13 +98,11 @@ function handleNavbarShadow() {
     const navbar = document.querySelector('.navbar');
     if (!navbar) return;
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 10) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    }, { passive: true });
+    const update = () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 10);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
 }
 
 /**
@@ -113,6 +112,11 @@ function handleScrollFadeAnimation() {
     const animatedElements = document.querySelectorAll('.scroll-fade');
     if (animatedElements.length === 0) return;
 
+    if (!('IntersectionObserver' in window)) {
+        animatedElements.forEach(el => el.classList.add('visible'));
+        return;
+    }
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -121,7 +125,7 @@ function handleScrollFadeAnimation() {
             }
         });
     }, {
-        threshold: 0.1
+        threshold: 0.08
     });
 
     animatedElements.forEach(el => observer.observe(el));
@@ -165,12 +169,12 @@ function handleSectionHighlighting() {
 }
 
 /**
- * Handles dark mode toggling and persistence via localStorage.
+ * Handles dark/light mode toggling and persistence via localStorage.
+ * Defaults to the dark accent palette unless the user previously chose light mode.
  */
 function handleThemeToggle() {
     const root = document.documentElement;
     const toggle = document.querySelector('.theme-toggle');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
     let saved = null;
     try {
@@ -178,18 +182,21 @@ function handleThemeToggle() {
     } catch {
         saved = null;
     }
-    const initialTheme = saved || (prefersDark ? 'dark' : 'light');
-    if (initialTheme === 'dark') {
-        root.classList.add('theme-dark');
-    }
+
+    const initialTheme = saved || 'dark';
+    root.classList.toggle('theme-dark', initialTheme === 'dark');
 
     if (!toggle) return;
 
+    const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
     const updateIcon = () => {
         const isDark = root.classList.contains('theme-dark');
-        toggle.innerHTML = isDark ? '<i class="fas fa-sun" aria-hidden="true"></i>' : '<i class="fas fa-moon" aria-hidden="true"></i>';
+        toggle.innerHTML = isDark ? SUN_SVG : MOON_SVG;
         toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
         toggle.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     };
 
     updateIcon();
@@ -203,5 +210,6 @@ function handleThemeToggle() {
             // Ignore storage errors in restricted browsing contexts
         }
         updateIcon();
+        window.dispatchEvent(new CustomEvent('portfolio-theme-change', { detail: { isDark } }));
     });
 }
