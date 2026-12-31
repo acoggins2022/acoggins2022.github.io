@@ -1,6 +1,6 @@
 # Personal Portfolio Website
 
-This repository contains the source code for my personal portfolio website, built to showcase my skills, projects, and experience as an aspiring Cloud Security Engineer. The site is hosted live using GitHub Pages and features modern web development practices, accessibility standards, and interactive demonstrations.
+This repository contains the source code for my personal portfolio website, built to showcase my skills, projects, and experience in IT support, AWS cloud architecture, and data analytics, as well as my work through Coggins Creations, LLC. The site is hosted live using GitHub Pages and features modern web development practices, accessibility standards, and interactive demonstrations.
 
 **Live Site:** [https://acoggins2022.github.io](https://acoggins2022.github.io)
 

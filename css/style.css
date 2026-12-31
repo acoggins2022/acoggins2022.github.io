@@ -27,7 +27,7 @@ body {
     color: var(--secondary-color);
     margin: 0;
     line-height: 1.7;
-    padding-top: 80px; 
+    padding-top: 92px; 
 }
 
 /* Offset anchor jumps so content clears the fixed navbar */
@@ -163,7 +163,7 @@ input, select, textarea, progress, meter {
 
 /* Hamburger animation when active */
 .nav-open .hamburger { transform: rotate(0.625turn); }
-.nav-open .hamburger::before { transform: rotate(90deg) translateX(-8px); }
+.nav-open .hamburger::before { transform: translateY(8px) rotate(90deg); }
 .nav-open .hamburger::after { opacity: 0; }
 
 /* ==========================================================================
@@ -310,6 +310,12 @@ header h2 {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
 }
 
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
 .project-summary-card {
     background-color: #fff;
     border: 1px solid var(--border-color);
@@ -322,6 +328,7 @@ header h2 {
 
 .theme-dark .project-summary-card,
 .theme-dark .project-card,
+.theme-dark .education-card,
 .theme-dark .cert-card,
 .theme-dark .work-card,
 .theme-dark .skill-category {
@@ -363,7 +370,7 @@ header h2 {
     color: #cfd6df;
 }
 
-.cert-card, .work-card {
+.education-card, .cert-card, .work-card {
     background-color: #fff;
     border: 1px solid var(--border-color);
     padding: 25px;
@@ -383,7 +390,7 @@ header h2 {
     color: #cfd6df;
 }
 
-.cert-card p, .work-card p {
+.education-card p, .cert-card p, .work-card p {
     margin: 5px 0 10px 0;
 }
 
@@ -441,6 +448,11 @@ header h2 {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+.theme-dark .skill-category li {
+    background-color: #1c2c45;
+    color: #cfd6df;
+}
+
 .skill-category li:last-child {
     margin-bottom: 0;
 }
@@ -451,23 +463,8 @@ header h2 {
 }
 
 .theme-dark .skill-category li:hover {
-    color: #0b1523;
-}
-
-/* Progressive enhancement: parent styling with :has() */
-@supports(selector(:has(*))) {
-    .skill-category:has(li:hover) {
-        box-shadow: 0 6px 16px rgba(0,0,0,0.08);
-        transform: translateY(-2px);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-}
-
-/* ==========================================================================
-   8. Project Case Study Page
-tegory li:hover {
     background-color: var(--primary-color);
-    color: #fff;
+    color: #0b1523;
 }
 
 /* Progressive enhancement: parent styling with :has() */
@@ -484,6 +481,9 @@ tegory li:hover {
    ========================================================================== */
 
 .project-header {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
     padding-bottom: 30px;
     border-bottom: 1px solid var(--border-color);
@@ -496,27 +496,40 @@ tegory li:hover {
 
 .project-header .subtitle {
     font-size: 1.2em;
-    color: #ffffff !important;
+    color: #ffffff;
     margin-top: 10px;
 }
 
 .theme-dark .project-header .subtitle {
-    color: #cfd6df !important;
+    color: #cfd6df;
 }
 
-/* Ensure project header subtitles are always readable */
-header.project-header p.subtitle,
-.project-header p.subtitle {
-    color: #ffffff !important;
+.project-details-section h2 {
+    font-size: 1.25rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
 }
 
-.theme-dark header.project-header p.subtitle,
-.theme-dark .project-header p.subtitle {
-    color: #cfd6df !important;
+.project-details-section:first-child h2 {
+    margin-top: 0;
+}
+
+.project-details-section code {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9em;
+    background-color: #e9ecef;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+}
+
+.theme-dark .project-details-section code {
+    background-color: #1c2c45;
+    color: #e2e6ea;
 }
 
 .project-image {
     width: 100%;
+    height: auto;
     max-width: 700px;
     margin: 20px auto;
     display: block;
@@ -531,7 +544,7 @@ header.project-header p.subtitle,
 footer {
     text-align: center;
     margin-top: 50px;
-    padding: 30px 0;
+    padding: 30px 1rem;
     border-top: 1px solid var(--border-color);
 }
 
@@ -542,11 +555,24 @@ footer {
     margin-bottom: 20px;
 }
 
+.theme-dark .wip-notice,
+.theme-dark .privacy-notice {
+    color: #adb5bd;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem 0.25rem;
+}
+
 .contact-links a {
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 700;
-    margin: 0 15px;
+    margin: 0 12px;
     transition: color 0.3s ease;
 }
 
@@ -561,9 +587,10 @@ footer {
 
 /* Privacy Notice in Footer */
 .privacy-notice {
-    font-size: 0.6em;
+    font-size: 0.75rem;
     font-style: italic;
     color: #6c757d; 
+    margin-top: 16px;
     margin-bottom: 20px;
 }
 
@@ -588,6 +615,10 @@ footer {
     color: #fff;
     border-radius: 8px;
     z-index: 2000;
+}
+
+.theme-dark .skip-link:focus {
+    color: #0b1523;
 }
 
 /* Theme toggle button */
@@ -640,6 +671,14 @@ footer {
 
 @media (max-width: 768px) {
     /* --- Mobile Navigation Styles --- */
+    .navbar {
+        padding: 0.75rem 1.25rem;
+    }
+
+    .nav-logo {
+        margin-right: auto;
+    }
+
     .nav-toggle {
         display: block;
     }
@@ -698,37 +737,20 @@ footer {
     
     /* --- General Responsive Styles --- */
     .container { padding: 25px; }
-    header h1 { font-size: 2.5em; }
+    header h1, .project-header h1 { font-size: 2.2em; }
     header h2 { font-size: 1.1em; }
     h3 { font-size: 1.7em; }
 }
 
 @media (max-width: 600px) {
     .container { padding: 20px 15px; }
-    header h1 { font-size: 2.2em; }
+    header {
+        /* Reduce padding to look good on a small screen */
+        padding: 2rem 1rem;
+    }
+    header h1, .project-header h1 { font-size: 1.9em; }
     h3 { font-size: 1.6em; }
     .skills-grid, .project-grid { grid-template-columns: 1fr; }
-   header {
-        /* Drastically reduce padding to look good on a small screen */
-        padding: 4rem 1rem;
-    }
-
-    header h2 {
-        /* Make the subtitle slightly smaller to match the h1 */
-        font-size: 1.1em;
-    }
+    .contact-links span[aria-hidden="true"] { display: none; }
+    .contact-links a { margin: 0 8px; }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

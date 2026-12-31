@@ -16,6 +16,12 @@
     <title>Project: Java Daily Planner - Andrew Coggins</title>
     <meta name="description" content="Java Daily Planner case study by Andrew Coggins: features, architecture, and screenshots.">
     <meta name="author" content="Andrew Coggins">
+    <link rel="canonical" href="https://acoggins2022.github.io/project-planner.html">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/favicon-16x16.png">
+    <link rel="manifest" href="assets/logo/site.webmanifest">
 
     <!-- Stylesheets & Fonts -->
     <link rel="stylesheet" href="css/style.css">
@@ -28,17 +34,19 @@
 </head>
 <body>
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
     <!-- ============================================= -->
     <!-- Navigation Bar                                -->
     <!-- ============================================= -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
         <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="60" height="60" loading="lazy" decoding="async">
+            <a href="index.html" class="nav-logo" aria-label="Andrew Coggins — Home">
+                <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="51" height="60" loading="lazy" decoding="async">
             </a>
             
             <!-- Hamburger button for mobile -->
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <span class="hamburger"></span>
             </button>
 
@@ -50,20 +58,20 @@
                 <li><a href="index.html#contact">Contact</a></li>
                 <!-- Resume button for mobile menu -->
                 <li class="nav-resume-mobile">
-                    <a href="assets/Andrew_Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
+                    <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
                 </li>
             </ul>
             
             <!-- Resume button for desktop view -->
-            <a href="assets/Andrew_Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
-            <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <i class="fas fa-moon"></i>
+            <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
+            <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
             </button>
         </div>
     </nav>
 
     <!-- Main Page Content -->
-    <main class="container">
+    <main class="container" id="main-content">
 
         <!-- ============================================= -->
         <!-- Project Header                              -->
@@ -79,17 +87,17 @@
         <article class="project-card">
 
             <section class="project-details-section">
-                <h4>Project Overview</h4>
+                <h2>Project Overview</h2>
                 <p>"The application is a daily planner/calendar utilized to add, remove, edit, and organize events assigned by a registered user. The application has a main interface that allows users to track the events of the current day in detail and also view the title of various events occurring in the current week."</p>
             </section>
 
             <section class="project-details-section">
-                <h4>My Role & Contributions</h4>
+                <h2>My Role &amp; Contributions</h2>
                 <p>As a key developer on the team, I was responsible for implementing core application logic and UI components using the Java Swing GUI toolkit. I focused on applying Object-Oriented Design principles to create a modular and maintainable codebase. My contributions included developing the strategy for the daily and monthly calendar views, implementing the event creation window, and ensuring data persistence through Java Serialization.</p>
             </section>
 
             <section class="project-details-section">
-                <h4>Key Features</h4>
+                <h2>Key Features</h2>
                 <ul>
                     <li><strong>User Authentication:</strong> Secure user login and account creation with unique username validation.</li>
                     <li><strong>Event Management:</strong> Users can add, edit, and remove events with details like title, date, time, priority, and description.</li>
@@ -100,21 +108,21 @@
             </section>
 
             <section class="project-details-section">
-                <h4>Application Architecture</h4>
+                <h2>Application Architecture</h2>
                 <p>We designed the application using core OOP principles. A key part of the architecture was the implementation of the <strong>Strategy design pattern</strong> to handle the different calendar displays (daily, weekly, and monthly). The UML diagram below illustrates how this pattern allowed us to create interchangeable view strategies, making the code more modular and easier to extend.</p>
-                <img src="assets/planner-strategy-uml.png" alt="UML Diagram for the Calendar View Strategy Pattern" class="project-image" loading="lazy" decoding="async" width="700" height="420">
+                <img src="assets/planner-strategy-uml.png" alt="UML Diagram for the Calendar View Strategy Pattern" class="project-image" loading="lazy" decoding="async" width="1030" height="362">
             </section>
 
             <section class="project-details-section">
-                <h4>Application in Action</h4>
+                <h2>Application in Action</h2>
                 <p>Here is a screenshot of the main user interface, showing the weekly calendar view and the daily event list. The interface was built using the Java Swing toolkit to create a responsive and intuitive desktop experience.</p>
-                <img src="assets/planner-screenshot.png" alt="Screenshot of the Java Daily Planner application" class="project-image" loading="lazy" decoding="async" width="700" height="420">
+                <img src="assets/planner-screenshot.png" alt="Screenshot of the Java Daily Planner application showing the weekly calendar view and daily event list" class="project-image" loading="lazy" decoding="async" width="1990" height="1417">
             </section>
 
             <div class="tech-tags">
                 <span>Java</span><span>Swing GUI</span><span>Object-Oriented Programming (OOP)</span><span>Java Serialization</span>
             </div>
-            <a href="https://github.com/acoggins2022/COP4331_Project" target="_blank" class="btn-link" style="margin-top: 25px;">View on GitHub &rarr;</a>
+            <a href="https://github.com/acoggins2022/COP4331_Project" target="_blank" rel="noopener noreferrer" class="btn-link" style="margin-top: 25px;">View on GitHub &rarr;</a>
         </article>
     </main>
 
@@ -122,28 +130,23 @@
     <!-- Footer & Contact Section                      -->
     <!-- ============================================= -->
     <footer id="contact">
-        <h3>Contact Me</h3>
+        <h2>Contact Me</h2>
         <p>I'm currently seeking new opportunities. Please feel free to reach out!</p>
         <div class="contact-links">
-            <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope"></i> Cogginsx64@gmail.com</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://github.com/acoggins2022" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
-            <span>&nbsp;|&nbsp;</span>
-            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer"><i class="fas fa-info-circle"></i> Indeed</a>
-            <p class="privacy-notice">
-            This site uses Google Analytics to understand traffic. No personal data is stored.
-            </p>
+            <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Cogginsx64@gmail.com</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://github.com/acoggins2022" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
         </div>
+        <p class="privacy-notice">
+            This site uses Google Analytics to understand traffic. No personal data is stored.
+        </p>
     </footer>
 
     <!-- Deferred JavaScript for performance -->
     <script src="js/script.js" defer></script>
 </body>
 </html>
-
-
-
-
-

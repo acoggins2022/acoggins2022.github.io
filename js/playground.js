@@ -11,6 +11,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /**
+ * Escapes HTML special characters to safely insert user-entered text into markup.
+ */
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+/**
  * Sets up all functionality for the ChoiceGrid Decision Maker.
  */
 function setupChoiceGrid() {
@@ -61,7 +73,7 @@ function setupChoiceGrid() {
 
     // --- EVENT LISTENERS ---
     addOptionBtn.addEventListener('click', handleAddOption);
-    optionInput.addEventListener('keypress', (e) => {
+    optionInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') handleAddOption();
     });
     addCriterionBtn.addEventListener('click', handleAddCriterion);
@@ -85,13 +97,20 @@ function setupChoiceGrid() {
     }
 
     function handleViewToggle(e) {
-        const selectedView = e.target.dataset.view;
+        const btnTarget = e.currentTarget || e.target;
+        if (!btnTarget) return;
+        const selectedView = btnTarget.dataset.view;
         viewToggles.forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.view === selectedView);
+            const isActive = btn.dataset.view === selectedView;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
         });
         document.querySelectorAll('.cg-view-content').forEach(view => {
             view.classList.toggle('hidden', view.id !== `cg-${selectedView}-view`);
         });
+        if (selectedView === 'treemap') {
+            renderTreemap(calculateResults());
+        }
     }
 
     // --- CORE LOGIC & CALCULATIONS ---
@@ -105,7 +124,7 @@ function setupChoiceGrid() {
                 const score = state.scores[`${option.id}-${criterion.id}`] || 0;
                 const weightedScore = (score / 10) * (criterion.weight / totalWeight) * 100;
                 finalScore += weightedScore;
-                criteriaScores[criterion.name] = weightedScore;
+                criteriaScores[criterion.id] = weightedScore;
             });
             return { ...option, finalScore: parseFloat(finalScore.toFixed(2)), criteriaScores };
         }).sort((a, b) => b.finalScore - a.finalScore);
@@ -120,23 +139,29 @@ function setupChoiceGrid() {
     }
 
     function renderOptionsList() {
-        optionsList.innerHTML = state.options.map(option => `
+        optionsList.innerHTML = state.options.map(option => {
+            const safeName = escapeHtml(option.name);
+            return `
             <div class="list-item">
-                <span>${option.name}</span>
-                <button class="delete-btn" data-id="${option.id}" data-type="option">&times;</button>
+                <span>${safeName}</span>
+                <button type="button" class="delete-btn" data-id="${option.id}" data-type="option" aria-label="Remove option ${safeName}">&times;</button>
             </div>
-        `).join('');
+        `;
+        }).join('');
     }
 
     function renderCriteriaList() {
-        criteriaList.innerHTML = state.criteria.map(criterion => `
+        criteriaList.innerHTML = state.criteria.map(criterion => {
+            const safeName = escapeHtml(criterion.name);
+            return `
             <div class="criterion-item">
-                <input type="text" value="${criterion.name}" data-id="${criterion.id}" class="criterion-name-input">
-                <input type="range" min="0" max="100" value="${criterion.weight}" data-id="${criterion.id}" class="criterion-weight-slider">
+                <input type="text" value="${safeName}" data-id="${criterion.id}" class="criterion-name-input" aria-label="Criterion name">
+                <input type="range" min="0" max="100" value="${criterion.weight}" data-id="${criterion.id}" class="criterion-weight-slider" aria-label="Weight for ${safeName}">
                 <span class="criterion-weight-label">${criterion.weight}%</span>
-                <button class="delete-btn" data-id="${criterion.id}" data-type="criterion">&times;</button>
+                <button type="button" class="delete-btn" data-id="${criterion.id}" data-type="criterion" aria-label="Remove criterion ${safeName}">&times;</button>
             </div>
-        `).join('');
+        `;
+        }).join('');
         updateTotalWeight();
     }
 
@@ -146,16 +171,18 @@ function setupChoiceGrid() {
             return;
         }
         scoringGridContainer.classList.remove('hidden');
-        let headerHtml = '<thead><tr><th>Option</th>';
-        state.criteria.forEach(c => { headerHtml += `<th>${c.name}</th>`; });
+        let headerHtml = '<thead><tr><th scope="col">Option</th>';
+        state.criteria.forEach(c => { headerHtml += `<th scope="col">${escapeHtml(c.name)}</th>`; });
         headerHtml += '</tr></thead>';
         let bodyHtml = '<tbody>';
         state.options.forEach(option => {
-            bodyHtml += `<tr><td>${option.name}</td>`;
+            const safeOptionName = escapeHtml(option.name);
+            bodyHtml += `<tr><th scope="row">${safeOptionName}</th>`;
             state.criteria.forEach(criterion => {
                 const scoreKey = `${option.id}-${criterion.id}`;
                 const score = state.scores[scoreKey] || 0;
-                bodyHtml += `<td><input type="number" min="0" max="10" value="${score}" data-option-id="${option.id}" data-criterion-id="${criterion.id}" class="score-input"></td>`;
+                const safeCriterionName = escapeHtml(criterion.name);
+                bodyHtml += `<td><input type="number" min="0" max="10" value="${score}" data-option-id="${option.id}" data-criterion-id="${criterion.id}" class="score-input" aria-label="Score for ${safeOptionName} on ${safeCriterionName}"></td>`;
             });
             bodyHtml += '</tr>';
         });
@@ -172,9 +199,9 @@ function setupChoiceGrid() {
         const results = calculateResults();
         if (results.length > 0 && results[0].finalScore > 0) {
             const winner = results[0];
-            winnerDisplay.innerHTML = `<strong>Winner:</strong> ${winner.name} (Score: ${winner.finalScore.toFixed(1)})`;
+            winnerDisplay.innerHTML = `<strong>Winner:</strong> ${escapeHtml(winner.name)} (Score: ${winner.finalScore.toFixed(1)})`;
         } else {
-            winnerDisplay.innerHTML = `Enter scores to see the winner.`;
+            winnerDisplay.textContent = 'Enter scores to see the winner.';
         }
         renderTreemap(results);
         renderBarChart(results);
@@ -183,15 +210,17 @@ function setupChoiceGrid() {
 
     // --- VISUALIZATION RENDERERS ---
     function renderTreemap(results) {
+        if (typeof d3 === 'undefined') return;
         const svg = d3.select("#cg-treemap-svg");
         svg.selectAll("*").remove();
         if (results.length === 0) return;
 
         // Give the SVG more height for better visuals
-        svg.attr("height", 400); 
+        svg.attr("height", 400);
 
         const width = svg.node().getBoundingClientRect().width;
         const height = 400;
+        if (width <= 0) return;
 
         // Create a hierarchical data structure. This is key for a proper treemap.
         const treemapData = {
@@ -199,16 +228,18 @@ function setupChoiceGrid() {
             children: results.map(res => ({
                 name: res.name,
                 // The children are the criteria that make up the option's score
-                children: Object.entries(res.criteriaScores).map(([name, score]) => ({
-                    name: name,
-                    score: score
+                children: state.criteria.map(criterion => ({
+                    name: criterion.name,
+                    score: res.criteriaScores[criterion.id] || 0
                 }))
             }))
         };
         
         const root = d3.hierarchy(treemapData)
-            .sum(d => Math.max(0, d.score)) // Sum scores of criteria to get option total
+            .sum(d => Math.max(0, d.score || 0)) // Sum scores of criteria to get option total
             .sort((a, b) => b.value - a.value);
+
+        if (!root.value || root.value <= 0) return;
 
         // Use d3.treemap to calculate the layout
         d3.treemap()
@@ -221,13 +252,13 @@ function setupChoiceGrid() {
 
         // Create a group for each option
         const node = svg.selectAll("g")
-            .data(root.children) // Bind data to the main options
+            .data(root.children || []) // Bind data to the main options
             .join("g")
             .attr("transform", d => `translate(${d.x0},${d.y0})`);
 
         // Header rectangle for each option
         node.append("rect")
-            .attr("width", d => d.x1 - d.x0)
+            .attr("width", d => Math.max(0, d.x1 - d.x0))
             .attr("height", 28)
             .attr("fill", d => color(d.data.name));
 
@@ -242,19 +273,19 @@ function setupChoiceGrid() {
 
         // Create groups for the criteria rectangles within each option
         const leaf = node.selectAll("g")
-            .data(d => d.children) // Bind data to the criteria
+            .data(d => d.children || []) // Bind data to the criteria
             .join("g")
             .attr("transform", d => `translate(${d.x0 - d.parent.x0},${d.y0 - d.parent.y0})`);
 
         // Add the rectangle for each criterion
         leaf.append("rect")
-            .attr("width", d => d.x1 - d.x0)
-            .attr("height", d => d.y1 - d.y0)
+            .attr("width", d => Math.max(0, d.x1 - d.x0))
+            .attr("height", d => Math.max(0, d.y1 - d.y0))
             .attr("fill", d => color(d.parent.data.name))
             .attr("opacity", 0.7);
 
         // Add the criterion name and score, but only if it fits
-    leaf.append("text")
+        leaf.append("text")
             .attr("x", 4)
             .attr("y", 14)
             .text(d => `${d.data.name} (${d.value.toFixed(1)})`)
@@ -267,13 +298,13 @@ function setupChoiceGrid() {
                 text.attr("font-size", `${fontSize}px`);
                 
                 // Loop to shrink font size until it fits or reaches a minimum
-                while (text.node().getComputedTextLength() > rectWidth - 8 && fontSize > 6) {
+                while (text.node().getComputedTextLength() > rectWidth - 8 && fontSize > 7) {
                     fontSize--;
                     text.attr("font-size", `${fontSize}px`);
                 }
 
-                // Final check to hide if it's still too small or doesn't fit
-                if (fontSize <= 4 || text.node().getBBox().height > rectHeight) {
+                // Final check to hide if it still overflows
+                if (text.node().getComputedTextLength() > rectWidth - 8 || text.node().getBBox().height > rectHeight) {
                     text.style("display", "none");
                 }
             });
@@ -281,14 +312,14 @@ function setupChoiceGrid() {
 
 
     function renderBarChart(results) {
+        if (typeof Chart === 'undefined' || typeof d3 === 'undefined') return;
         const ctx = document.getElementById('cg-bar-chart-canvas').getContext('2d');
         if (barChartInstance) barChartInstance.destroy();
         if (results.length === 0) return;
         const labels = results.map(r => r.name);
-        const criteriaNames = state.criteria.map(c => c.name);
-        const datasets = criteriaNames.map((criterionName, index) => ({
-            label: criterionName,
-            data: results.map(r => r.criteriaScores[criterionName] || 0),
+        const datasets = state.criteria.map((criterion, index) => ({
+            label: criterion.name,
+            data: results.map(r => r.criteriaScores[criterion.id] || 0),
             backgroundColor: d3.schemeTableau10[index % 10],
         }));
         barChartInstance = new Chart(ctx, {
@@ -299,17 +330,20 @@ function setupChoiceGrid() {
     }
 
     function renderRadarChart(results) {
+        if (typeof Chart === 'undefined' || typeof d3 === 'undefined') return;
         const ctx = document.getElementById('cg-radar-chart-canvas').getContext('2d');
         if (radarChartInstance) radarChartInstance.destroy();
         if (results.length === 0) return;
         const labels = state.criteria.map(c => c.name);
         const datasets = results.map((result, index) => {
             const color = d3.schemeTableau10[index % 10];
+            const fillColor = d3.color(color);
+            if (fillColor) fillColor.opacity = 0.2;
             return {
                 label: result.name,
                 data: state.criteria.map(c => state.scores[`${result.id}-${c.id}`] || 0),
                 fill: true,
-                backgroundColor: color.replace(')', ', 0.2)').replace('rgb', 'rgba'),
+                backgroundColor: fillColor ? fillColor.formatRgb() : color,
                 borderColor: color,
             };
         });
@@ -366,7 +400,7 @@ function setupChoiceGrid() {
     function updateTotalWeight() {
         const total = state.criteria.reduce((sum, c) => sum + c.weight, 0);
         totalWeightEl.textContent = `${total}%`;
-        totalWeightEl.style.color = total === 100 ? 'green' : 'red';
+        totalWeightEl.style.color = total === 100 ? '#198754' : '#dc3545';
     }
 
     // --- START THE APP ---
@@ -393,17 +427,22 @@ function setupStatisticalCalculator() {
             errorMessage.textContent = 'Please enter all three numbers.';
             return;
         }
-        const numbers = [
+        const rawNumbers = [
             parseFloat(num1Input.value), 
             parseFloat(num2Input.value), 
             parseFloat(num3Input.value)
-        ].sort((a, b) => a - b);
+        ];
+        if (rawNumbers.some(Number.isNaN)) {
+            errorMessage.textContent = 'Please enter valid numbers.';
+            return;
+        }
+        const numbers = rawNumbers.sort((a, b) => a - b);
         const min = numbers[0];
         const max = numbers[2];
         const median = numbers[1];
         const sum = numbers.reduce((total, current) => total + current, 0);
         const average = (sum / numbers.length).toFixed(2);
-        const range = max - min;
+        const range = parseFloat((max - min).toFixed(6));
         document.getElementById('max-result').textContent = max;
         document.getElementById('min-result').textContent = min;
         document.getElementById('avg-result').textContent = average;
@@ -437,6 +476,12 @@ function setupTicTacToeGame() {
         [0, 4, 8], [2, 4, 6]
     ];
 
+    function getCellLabel(index, value) {
+        const row = Math.floor(index / 3) + 1;
+        const col = (index % 3) + 1;
+        return `Row ${row}, Column ${col}, ${value || 'empty'}`;
+    }
+
     function handleResultValidation() {
         let roundWon = false;
         for (const winCondition of winningConditions) {
@@ -467,12 +512,13 @@ function setupTicTacToeGame() {
     }
 
     function handleCellClick(e) {
-        const clickedCell = e.target;
-        const clickedCellIndex = parseInt(clickedCell.getAttribute('data-cell-index'));
+        const clickedCell = e.currentTarget;
+        const clickedCellIndex = parseInt(clickedCell.getAttribute('data-cell-index'), 10);
         if (board[clickedCellIndex] !== '' || !isGameActive) return;
         board[clickedCellIndex] = currentPlayer;
         clickedCell.textContent = currentPlayer;
         clickedCell.classList.add(currentPlayer.toLowerCase());
+        clickedCell.setAttribute('aria-label', getCellLabel(clickedCellIndex, currentPlayer));
         handleResultValidation();
     }
     
@@ -481,9 +527,10 @@ function setupTicTacToeGame() {
         isGameActive = true;
         currentPlayer = 'X';
         statusDisplay.textContent = `Player ${currentPlayer}'s Turn`;
-        document.querySelectorAll('.cell').forEach(cell => {
+        tictactoeBoard.querySelectorAll('.cell').forEach((cell, idx) => {
             cell.textContent = '';
             cell.classList.remove('x', 'o');
+            cell.setAttribute('aria-label', getCellLabel(idx, ''));
         });
     }
 
@@ -499,9 +546,11 @@ function setupTicTacToeGame() {
 
     tictactoeBoard.innerHTML = '';
     for (let i = 0; i < 9; i++) {
-        const cell = document.createElement('div');
+        const cell = document.createElement('button');
+        cell.type = 'button';
         cell.classList.add('cell');
         cell.setAttribute('data-cell-index', i);
+        cell.setAttribute('aria-label', getCellLabel(i, ''));
         cell.addEventListener('click', handleCellClick);
         tictactoeBoard.appendChild(cell);
     }
