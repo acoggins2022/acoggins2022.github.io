@@ -861,12 +861,18 @@
     font-family: 'Roboto Mono', monospace;
 }
 
+.subnet-role-val {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
 .subnet-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    margin-right: 7px;
+    flex-shrink: 0;
 }
 
 .cidr-helper-text {
@@ -1291,9 +1297,17 @@
    6. Responsive Breakpoints
    ========================================================================== */
 
+#cg-scoring-table tbody th {
+    white-space: nowrap;
+}
+
 @media (max-width: 960px) {
     .cidr-input-row {
         grid-template-columns: 1fr;
+    }
+
+    .cidr-copy-wrap button {
+        width: 100%;
     }
 
     .cidr-metrics-grid {
@@ -1312,15 +1326,197 @@
 
 @media (max-width: 768px) {
     .playground-card {
-        padding: 20px;
+        padding: 18px 16px;
     }
 
     .pf-telemetry {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .pf-telemetry .telemetry-tile {
+        padding: 10px 10px;
+    }
+
+    .pf-telemetry .telemetry-tile:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .pf-telemetry .telemetry-value {
+        font-size: 0.92rem;
     }
 
     .cg-setup-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    /* Mobile Playground Header: soften cover watermark behind title */
+    .playground-header {
+        background-position: left center;
+        min-height: 190px;
+    }
+
+    .playground-header::before {
+        background: linear-gradient(
+            135deg,
+            rgba(8, 13, 20, 0.96) 0%,
+            rgba(11, 21, 35, 0.92) 65%,
+            rgba(11, 25, 42, 0.88) 100%
+        );
+    }
+
+    /* Pathfinding Visualizer: fit all 23x13 cells cleanly on mobile width with zero cutoff */
+    .pf-toolbar {
+        padding: 12px;
+        gap: 10px 12px;
+    }
+
+    .pf-control-group {
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .pf-toggle-control {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .pf-brushes-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .pf-brush-group {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .pf-brush-btn {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .pf-actions-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .pf-actions-group .pg-btn-primary {
+        grid-column: span 2;
+        width: 100%;
+    }
+
+    .pf-grid-scroll {
+        padding: 6px;
+        overflow-x: hidden;
+        touch-action: none;
+    }
+
+    .pf-grid {
+        min-width: 0;
+        width: 100%;
+        grid-template-columns: repeat(23, minmax(0, 1fr));
+        gap: 1.5px;
+    }
+
+    .pf-cell {
+        border-radius: 2px;
+        font-size: 0.54rem;
+        line-height: 1;
+    }
+
+    .pf-legend {
+        gap: 8px 12px;
+        font-size: 0.78rem;
+    }
+
+    /* CIDR Visualizer: tighten inner containers & stack Equal Subnet Splitter as mobile cards */
+    .cidr-controls-panel,
+    .cidr-binary-section,
+    .cidr-splitter-panel,
+    .cidr-checker-panel {
+        padding: 14px;
+    }
+
+    .cidr-presets-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cidr-presets {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .cidr-preset-btn {
+        text-align: center;
+        padding: 8px 6px;
+    }
+
+    .cidr-preset-btn:last-child:nth-child(odd) {
+        grid-column: span 2;
+    }
+
+    .cidr-table-wrap {
+        overflow-x: visible;
+    }
+
+    .cidr-split-table,
+    .cidr-split-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .cidr-split-table thead {
+        display: none;
+    }
+
+    .cidr-split-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cidr-split-table tbody tr {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background-color: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 11px 12px;
+    }
+
+    .cidr-split-table tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        padding: 0;
+        border-bottom: none;
+        white-space: normal;
+        word-break: break-word;
+        text-align: right;
+        font-size: 0.82rem;
+    }
+
+    .cidr-split-table tbody td::before {
+        content: attr(data-label);
+        font-family: 'Roboto Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        text-align: left;
+        flex-shrink: 0;
     }
 }
 
@@ -1329,6 +1525,14 @@
     .cidr-binary-grid,
     .calculator-container {
         grid-template-columns: 1fr;
+    }
+
+    .octet-bits {
+        gap: 2px;
+    }
+
+    .bit-cell {
+        padding: 4px 0;
     }
 
     .tictactoe-board {
@@ -1342,3 +1546,4 @@
         font-size: 2.2rem;
     }
 }
+

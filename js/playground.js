@@ -804,10 +804,10 @@ function setupCidrSubnetVisualizer() {
 
             return `
                 <tr data-cidr="${cidrLabel}" class="${isMatch ? 'is-matched' : ''}" title="Click to inspect ${cidrLabel}">
-                    <td><span class="subnet-dot" style="background-color:${s.color}"></span>${escapeHtml(s.role)}</td>
-                    <td class="mono-cell">${cidrLabel}</td>
-                    <td class="mono-cell">${rangeText}</td>
-                    <td class="mono-cell">${s.stats.usableHosts.toLocaleString()}</td>
+                    <td data-label="Tier / Role"><span class="subnet-role-val"><span class="subnet-dot" style="background-color:${s.color}"></span>${escapeHtml(s.role)}</span></td>
+                    <td data-label="Subnet CIDR" class="mono-cell">${cidrLabel}</td>
+                    <td data-label="Usable Range" class="mono-cell">${rangeText}</td>
+                    <td data-label="Usable IPs" class="mono-cell">${s.stats.usableHosts.toLocaleString()}</td>
                 </tr>
             `;
         }).join('');
