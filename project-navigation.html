@@ -10,7 +10,19 @@
 
         gtag('config', 'G-5XEHKDN5YE');
     </script>
-    
+
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') !== 'light') {
+                    document.documentElement.classList.add('theme-dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('theme-dark');
+            }
+        })();
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Project: Indoor Navigation System - Andrew Coggins</title>
@@ -26,7 +38,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://kit.fontawesome.com/b09e498364.js" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -38,10 +50,8 @@
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="Andrew Coggins — Home">
                 <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="51" height="60" loading="lazy" decoding="async">
+                <span class="nav-brand-text">Andrew Coggins</span>
             </a>
-            <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
-                <span class="hamburger"></span>
-            </button>
             <ul class="nav-links" id="primary-navigation">
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="index.html#projects">Projects</a></li>
@@ -51,17 +61,27 @@
                     <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
                 </li>
             </ul>
-            <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
-            <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <i class="fas fa-moon" aria-hidden="true"></i>
-            </button>
+            <div class="nav-actions">
+                <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
     <!-- Main Page Content -->
     <main class="container" id="main-content">
+        <div class="back-nav">
+            <a href="index.html#projects" class="btn-link">&larr; Back to Projects</a>
+        </div>
+
         <!-- Project Header -->
         <header class="project-header">
+            <span class="hero-eyebrow">Project Case Study</span>
             <h1>Project Case Study: Indoor Navigation System</h1>
             <p class="subtitle">Cloud-based indoor navigation backend on AWS with Flask API and PostgreSQL.</p>
         </header>
@@ -93,7 +113,10 @@
             <div class="tech-tags">
                 <span>AWS</span><span>Python</span><span>PostgreSQL</span><span>PostGIS</span><span>Flask</span>
             </div>
-            <a href="https://github.com/acoggins2022/Indoor-Navigation-System-Project" target="_blank" rel="noopener noreferrer" class="btn-link" style="margin-top: 25px;">View on GitHub &rarr;</a>
+            <div class="project-card-actions">
+                <a href="https://github.com/acoggins2022/Indoor-Navigation-System-Project" target="_blank" rel="noopener noreferrer" class="btn-link">View on GitHub &rarr;</a>
+                <a href="playground.html#pathfinder-demo" class="btn-link">Try Accessible Pathfinding Demo &rarr;</a>
+            </div>
         </article>
     </main>
 
