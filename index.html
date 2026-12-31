@@ -10,7 +10,20 @@
 
         gtag('config', 'G-5XEHKDN5YE');
     </script>
-    
+
+    <!-- Prevent theme flash on initial load -->
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('theme') !== 'light') {
+                    document.documentElement.classList.add('theme-dark');
+                }
+            } catch (e) {
+                document.documentElement.classList.add('theme-dark');
+            }
+        })();
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio of Andrew Coggins, Computer Science graduate in Boca Raton, FL specializing in IT support, AWS cloud architecture, and data analytics. Founder of Coggins Creations, LLC.">
@@ -29,21 +42,21 @@
     <meta name="twitter:title" content="Andrew Coggins | IT Support, Cloud & Data Analytics">
     <meta name="twitter:description" content="Computer Science graduate in Boca Raton, FL specializing in IT support, AWS cloud, Python/SQL analytics, and custom hardware.">
     <meta name="twitter:image" content="https://acoggins2022.github.io/assets/images/Coggins_Creations_LLC_CoverPhoto.png">
-    <title>Andrew Coggins | IT Support, Cloud & Data Analytics</title>
-    
+    <title>Andrew Coggins | IT Support, Cloud &amp; Data Analytics</title>
+
     <link rel="apple-touch-icon" sizes="180x180" href="assets/logo/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/logo/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="assets/logo/favicon-16x16.png">
     <link rel="manifest" href="assets/logo/site.webmanifest">
 
     <!-- Stylesheets & Fonts -->
-    <link rel="preload" href="assets/logo/Coggins_Creations_Logo.png" as="image" imagesizes="60px" imagesrcset="assets/logo/Coggins_Creations_Logo.png 1x">
+    <link rel="preload" href="assets/logo/Coggins_Creations_Logo.png" as="image" imagesizes="44px" imagesrcset="assets/logo/Coggins_Creations_Logo.png 1x">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap"></noscript>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap"></noscript>
     <link rel="stylesheet" href="css/style.css">
-    
+
     <!-- Font Awesome for Icons -->
     <script src="https://kit.fontawesome.com/b09e498364.js" crossorigin="anonymous"></script>
 </head>
@@ -65,12 +78,8 @@
         <div class="nav-container">
             <a href="index.html" class="nav-logo" aria-label="Andrew Coggins — Home">
                 <img src="assets/logo/Coggins_Creations_Logo.png" alt="Coggins Creations, LLC Logo" width="51" height="60" fetchpriority="high">
+                <span class="nav-brand-text">Andrew Coggins</span>
             </a>
-            
-            <!-- Hamburger button for mobile -->
-            <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
-                <span class="hamburger"></span>
-            </button>
 
             <!-- Navigation links -->
             <ul class="nav-links" id="primary-navigation">
@@ -83,12 +92,18 @@
                     <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume">Download Resume</a>
                 </li>
             </ul>
-            
-            <!-- Resume button for desktop view -->
-            <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
-            <button type="button" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <i class="fas fa-moon" aria-hidden="true"></i>
-            </button>
+
+            <div class="nav-actions">
+                <!-- Resume button for desktop view -->
+                <a href="assets/Andrew-Coggins-Resume.pdf" download="Andrew_Coggins_Resume.pdf" class="btn-resume-desktop">Download Resume</a>
+                <button type="button" class="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </button>
+                <!-- Hamburger button for mobile -->
+                <button type="button" class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -100,138 +115,232 @@
         <!-- ============================================= -->
         <header>
             <div class="header-content">
+                <span class="hero-eyebrow">Boca Raton, FL &middot; Founder, Coggins Creations, LLC</span>
                 <h1>Andrew Coggins</h1>
                 <h2>IT Support, Cloud &amp; Data Analytics | Boca Raton, FL | Founder, Coggins Creations, LLC</h2>
                 <div class="hero-cta">
                     <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="playground.html" class="btn-ghost-hero">Interactive Playground &rarr;</a>
                     <a href="assets/Andrew-Coggins-Resume.pdf" class="btn-secondary" download="Andrew_Coggins_Resume.pdf">Download Resume</a>
                 </div>
             </div>
         </header>
 
         <!-- ============================================= -->
-        <!-- About Me Section                              -->
+        <!-- About & Education Bento Row                   -->
         <!-- ============================================= -->
-        <section id="about">
-            <h3>About Me</h3>
-            <p>I'm a Computer Science graduate (Florida Atlantic University, 3.75 GPA) based in Boca Raton, FL, focused on IT support, cloud architecture, and data analytics. Through Coggins Creations, LLC and years of freelance consulting, I build custom workstations and servers, diagnose hardware and software issues, and support small business and individual clients end to end. For my capstone project, an indoor navigation system, I engineered the AWS backend with PostgreSQL/PostGIS on RDS, API Gateway, and a Python/Flask REST API inside a secure VPC. I'm looking for a full-time South Florida or remote role where I can turn messy data and technical problems into reliable systems.</p>
-        </section>
+        <div class="bento-overview">
+            <section id="about" class="scroll-fade">
+                <div class="about-card">
+                    <span class="section-kicker">Profile</span>
+                    <h3>About Me</h3>
+                    <p>I'm a Computer Science graduate (Florida Atlantic University, 3.75 GPA) based in Boca Raton, FL, focused on IT support, cloud architecture, and data analytics. Through Coggins Creations, LLC and years of freelance consulting, I build custom workstations and servers, diagnose hardware and software issues, and support small business and individual clients end to end. For my capstone project, an indoor navigation system, I engineered the AWS backend with PostgreSQL/PostGIS on RDS, API Gateway, and a Python/Flask REST API inside a secure VPC. I'm looking for a full-time South Florida or remote role where I can turn messy data and technical problems into reliable systems.</p>
+                </div>
+            </section>
 
-        <!-- ============================================= -->
-        <!-- Education Section                             -->
-        <!-- ============================================= -->
-        <section id="education">
-            <h3>Education</h3>
-            <div class="education-card scroll-fade">
-                <h4>Florida Atlantic University</h4>
-                <p><strong>Bachelor of Science in Computer Science</strong></p>
-                <p><em>Graduated: August 2024 | GPA: 3.75 / 4.0</em></p>
-            </div>
-        </section>
+            <section id="education" class="scroll-fade">
+                <div class="education-card">
+                    <span class="section-kicker">Education</span>
+                    <h3>Academic Background</h3>
+                    <h4>Florida Atlantic University</h4>
+                    <p><strong>Bachelor of Science in Computer Science</strong></p>
+                    <p><em>Graduated: August 2024 | GPA: 3.75 / 4.0</em></p>
+                    <div class="edu-meta-list">
+                        <div class="edu-stat">
+                            <span class="edu-stat-label">GPA</span>
+                            <span class="edu-stat-value">3.75 / 4.0</span>
+                        </div>
+                        <div class="edu-stat">
+                            <span class="edu-stat-label">Location</span>
+                            <span class="edu-stat-value">Boca Raton, FL</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
 
         <!-- ============================================= -->
         <!-- Projects Section                              -->
         <!-- ============================================= -->
-        <section id="projects">
-            <h3>Projects</h3>
-            <p>Below are examples of my work in backend software development, cloud architecture, databases, and practical desktop tools.</p>
+        <section id="projects" class="portfolio-section">
+            <div class="section-heading">
+                <span class="section-kicker">Selected Work</span>
+                <h3>Projects</h3>
+                <p class="section-subtitle">Below are examples of my work in backend software development, cloud architecture, databases, and practical desktop tools.</p>
+            </div>
             <div class="project-grid">
                 <!-- Project 1: Indoor Navigation System -->
-                <div class="project-summary-card scroll-fade">
-                    <h4>Indoor Navigation System</h4>
+                <article class="project-summary-card featured-project scroll-fade">
+                    <div class="project-card-top">
+                        <h4>Indoor Navigation System</h4>
+                        <span class="project-badge">Capstone Lead</span>
+                    </div>
                     <p>Led backend development for a cloud-based indoor navigation system on AWS to assist individuals with mobility impairments.</p>
                     <div class="tech-tags">
                         <span>AWS</span><span>Python</span><span>PostgreSQL</span><span>PostGIS</span><span>Flask</span>
                     </div>
-                    <a href="project-navigation.html" class="btn-link" aria-label="View project details for Indoor Navigation System">View Project Details &rarr;</a>
-                    <a href="https://github.com/acoggins2022/Indoor-Navigation-System-Project" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Indoor Navigation System on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
-                </div>
+                    <div class="project-card-actions">
+                        <a href="project-navigation.html" class="btn-link" aria-label="View project details for Indoor Navigation System">View Project Details &rarr;</a>
+                        <a href="https://github.com/acoggins2022/Indoor-Navigation-System-Project" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Indoor Navigation System on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
+                    </div>
+                </article>
 
                 <!-- Project 2: Java Daily Planner -->
-                <div class="project-summary-card scroll-fade">
-                    <h4>Java Daily Planner</h4>
+                <article class="project-summary-card scroll-fade">
+                    <div class="project-card-top">
+                        <h4>Java Daily Planner</h4>
+                    </div>
                     <p>A desktop daily planner application built with Java and the Swing GUI toolkit, featuring user accounts and event scheduling.</p>
                     <div class="tech-tags">
                         <span>Java</span><span>Swing GUI</span><span>OOP</span>
                     </div>
-                    <a href="project-planner.html" class="btn-link" aria-label="View project details for Java Daily Planner">View Project Details &rarr;</a>
-                    <a href="https://github.com/acoggins2022/COP4331_Project" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Java Daily Planner on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
-                </div>
+                    <div class="project-card-actions">
+                        <a href="project-planner.html" class="btn-link" aria-label="View project details for Java Daily Planner">View Project Details &rarr;</a>
+                        <a href="https://github.com/acoggins2022/COP4331_Project" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Java Daily Planner on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
+                    </div>
+                </article>
 
                 <!-- Project 3: Video Compressor GUI -->
-                <div class="project-summary-card scroll-fade">
-                    <h4>Video Compressor GUI</h4>
+                <article class="project-summary-card scroll-fade">
+                    <div class="project-card-top">
+                        <h4>Video Compressor GUI</h4>
+                    </div>
                     <p>A user-friendly desktop application for compressing video files with customizable settings, built with Python and FFmpeg.</p>
-                    <div class="tech-tags"><span>Python</span><span>Tkinter</span><span>FFmpeg</span></div>
-                    <a href="project-compressor.html" class="btn-link" aria-label="View project details for Video Compressor GUI">View Project Details &rarr;</a>
-                    <a href="https://github.com/acoggins2022/Python-Video-Compressor" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Video Compressor GUI on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
+                    <div class="tech-tags">
+                        <span>Python</span><span>Tkinter</span><span>FFmpeg</span>
+                    </div>
+                    <div class="project-card-actions">
+                        <a href="project-compressor.html" class="btn-link" aria-label="View project details for Video Compressor GUI">View Project Details &rarr;</a>
+                        <a href="https://github.com/acoggins2022/Python-Video-Compressor" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="View Video Compressor GUI on GitHub (opens in a new tab)">View on GitHub &rarr;</a>
+                    </div>
+                </article>
+            </div>
+
+            <div class="playground-callout scroll-fade">
+                <div>
+                    <h4>Explore the Interactive Playground</h4>
+                    <p>Try live browser demos including an Accessible Indoor Pathfinding Visualizer, AWS VPC CIDR Subnet Planner, and ChoiceGrid.</p>
                 </div>
+                <a href="playground.html" class="btn-primary">Launch Playground &rarr;</a>
             </div>
         </section>
-        
+
         <!-- ============================================= -->
         <!-- Technical Skills Section                      -->
         <!-- ============================================= -->
-        <section id="skills">
-            <h3>Technical Skills</h3>
+        <section id="skills" class="portfolio-section">
+            <div class="section-heading">
+                <span class="section-kicker">Capabilities</span>
+                <h3>Technical Skills</h3>
+            </div>
             <div class="skills-grid">
-                <div class="skill-category scroll-fade"><h4>Cloud &amp; DevOps</h4><ul><li>AWS (RDS, Lambda, S3, IAM, VPC, API Gateway)</li><li>Docker</li><li>Git</li><li>Postman &amp; REST APIs</li></ul></div>
-                <div class="skill-category scroll-fade"><h4>Data &amp; Databases</h4><ul><li>SQL, PostgreSQL &amp; PostGIS</li><li>Pandas &amp; NumPy</li><li>Data Structures &amp; Algorithms</li><li>Schema &amp; Query Design</li></ul></div>
-                <div class="skill-category scroll-fade"><h4>Languages &amp; Backend</h4><ul><li>Python (Flask, Marshmallow, Pytest)</li><li>Java</li><li>C/C++</li><li>Assembly</li></ul></div>
-                <div class="skill-category scroll-fade"><h4>IT, Hardware &amp; Security</h4><ul><li>Custom PC, Workstation &amp; Server Builds</li><li>Hardware &amp; Software Troubleshooting</li><li>Defensive/Blue Team &amp; Offensive/Red Team</li><li>Cybersecurity Foundations &amp; SDLC</li></ul></div>
+                <div class="skill-category scroll-fade">
+                    <h4>Cloud &amp; DevOps</h4>
+                    <ul>
+                        <li>AWS (RDS, Lambda, S3, IAM, VPC, API Gateway)</li>
+                        <li>Docker</li>
+                        <li>Git</li>
+                        <li>Postman &amp; REST APIs</li>
+                    </ul>
+                </div>
+                <div class="skill-category scroll-fade">
+                    <h4>Data &amp; Databases</h4>
+                    <ul>
+                        <li>SQL, PostgreSQL &amp; PostGIS</li>
+                        <li>Pandas &amp; NumPy</li>
+                        <li>Data Structures &amp; Algorithms</li>
+                        <li>Schema &amp; Query Design</li>
+                    </ul>
+                </div>
+                <div class="skill-category scroll-fade">
+                    <h4>Languages &amp; Backend</h4>
+                    <ul>
+                        <li>Python (Flask, Marshmallow, Pytest)</li>
+                        <li>Java</li>
+                        <li>C/C++</li>
+                        <li>Assembly</li>
+                    </ul>
+                </div>
+                <div class="skill-category scroll-fade">
+                    <h4>IT, Hardware &amp; Security</h4>
+                    <ul>
+                        <li>Custom PC, Workstation &amp; Server Builds</li>
+                        <li>Hardware &amp; Software Troubleshooting</li>
+                        <li>Defensive/Blue Team &amp; Offensive/Red Team</li>
+                        <li>Cybersecurity Foundations &amp; SDLC</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <!-- ============================================= -->
         <!-- Certifications Section                        -->
         <!-- ============================================= -->
-        <section id="certifications">
-            <h3>Certifications &amp; Professional Development</h3>
-            <div class="cert-card scroll-fade">
-                <h4>Intermediate Cybersecurity</h4>
-                <p><strong>Issuing Organization:</strong> CodePath</p>
-                <p><strong>Date:</strong> Fall 2024</p>
-                <p>Completed an intensive, semester-long course focused on practical cybersecurity principles, including network security, vulnerability assessment, and incident response.</p>
+        <section id="certifications" class="portfolio-section">
+            <div class="section-heading">
+                <span class="section-kicker">Credentials</span>
+                <h3>Certifications &amp; Professional Development</h3>
             </div>
-            <div class="cert-card placeholder scroll-fade">
-                <h4>CompTIA Security+</h4>
-                <p><em>(In Progress)</em></p>
+            <div class="cert-grid">
+                <div class="cert-card scroll-fade">
+                    <span class="cert-status-pill">Completed</span>
+                    <h4>Intermediate Cybersecurity</h4>
+                    <p><strong>Issuing Organization:</strong> CodePath</p>
+                    <p><strong>Date:</strong> Fall 2024</p>
+                    <p>Completed an intensive, semester-long course focused on practical cybersecurity principles, including network security, vulnerability assessment, and incident response.</p>
+                </div>
+                <div class="cert-card placeholder scroll-fade">
+                    <span class="cert-status-pill">In Progress</span>
+                    <h4>CompTIA Security+</h4>
+                    <p><em>(In Progress)</em></p>
+                </div>
             </div>
         </section>
 
         <!-- ============================================= -->
         <!-- Work Experience Section                       -->
         <!-- ============================================= -->
-        <section id="experience">
-            <h3>Work Experience</h3>
-        
-            <div class="work-card scroll-fade">
-                <h4>Founder &amp; Technical Consultant | Coggins Creations, LLC</h4>
-                <p><strong>Boca Raton, FL</strong> | Oct 2025 – Present</p>
-                <ul>
-                    <li>Architect and deliver tailored high-performance PC hardware, optimizing component selection for specific client workloads (gaming, workstation, and server use).</li>
-                    <li>Manage the full project lifecycle, from initial client consultation and budget planning to system benchmarking and long-term technical support.</li>
-                    <li>Troubleshoot complex hardware-software conflicts, ensuring system stability and peak performance for small business and individual clients.</li>
-                </ul>
+        <section id="experience" class="portfolio-section">
+            <div class="section-heading">
+                <span class="section-kicker">Background</span>
+                <h3>Work Experience</h3>
             </div>
 
-            <div class="work-card scroll-fade">
-                <h4>Assistant Restaurant Manager | Cinemark Movie Bistro</h4>
-                <p><strong>Boca Raton, FL</strong> | May 2022 – Present</p>
-                <ul>
-                    <li>Managed high-volume daily operations by coordinating team workflows and translating guest requirements into consistent, high-quality service outcomes.</li>
-                    <li>Supervised front-of-house procedures and staff scheduling to keep service moving smoothly and maintain order accuracy during peak hours.</li>
-                    <li>Resolved operational issues and customer concerns quickly while maintaining team accountability in a fast-paced environment.</li>
-                </ul>
-            </div>
-        
-            <div class="work-card scroll-fade">
-                <h4>Freelance Technical Consultant | Self-Employed</h4>
-                <p><strong>Boca Raton, FL</strong> | Jul 2018 – Sep 2025</p>
-                <ul>
-                    <li>Provided on-demand IT infrastructure support and hardware solutions for a diverse client base.</li>
-                    <li>Engineered custom-built computing systems, focusing on reliability and cost-efficiency to meet varied user specifications.</li>
-                </ul>
+            <div class="work-list">
+                <article class="work-card scroll-fade">
+                    <div class="work-card-header">
+                        <h4>Founder &amp; Technical Consultant | Coggins Creations, LLC</h4>
+                        <p class="work-meta"><strong>Boca Raton, FL</strong> | Oct 2025 – Present</p>
+                    </div>
+                    <ul>
+                        <li>Architect and deliver tailored high-performance PC hardware, optimizing component selection for specific client workloads (gaming, workstation, and server use).</li>
+                        <li>Manage the full project lifecycle, from initial client consultation and budget planning to system benchmarking and long-term technical support.</li>
+                        <li>Troubleshoot complex hardware-software conflicts, ensuring system stability and peak performance for small business and individual clients.</li>
+                    </ul>
+                </article>
+
+                <article class="work-card scroll-fade">
+                    <div class="work-card-header">
+                        <h4>Assistant Restaurant Manager | Cinemark Movie Bistro</h4>
+                        <p class="work-meta"><strong>Boca Raton, FL</strong> | May 2022 – Present</p>
+                    </div>
+                    <ul>
+                        <li>Managed high-volume daily operations by coordinating team workflows and translating guest requirements into consistent, high-quality service outcomes.</li>
+                        <li>Supervised front-of-house procedures and staff scheduling to keep service moving smoothly and maintain order accuracy during peak hours.</li>
+                        <li>Resolved operational issues and customer concerns quickly while maintaining team accountability in a fast-paced environment.</li>
+                    </ul>
+                </article>
+
+                <article class="work-card scroll-fade">
+                    <div class="work-card-header">
+                        <h4>Freelance Technical Consultant | Self-Employed</h4>
+                        <p class="work-meta"><strong>Boca Raton, FL</strong> | Jul 2018 – Sep 2025</p>
+                    </div>
+                    <ul>
+                        <li>Provided on-demand IT infrastructure support and hardware solutions for a diverse client base.</li>
+                        <li>Engineered custom-built computing systems, focusing on reliability and cost-efficiency to meet varied user specifications.</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
