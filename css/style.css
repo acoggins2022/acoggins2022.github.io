@@ -163,7 +163,7 @@ input, select, textarea, progress, meter {
 
 /* Hamburger animation when active */
 .nav-open .hamburger { transform: rotate(0.625turn); }
-.nav-open .hamburger::before { transform: rotate(90deg) translateX(-8px); }
+.nav-open .hamburger::before { transform: translateY(8px) rotate(90deg); }
 .nav-open .hamburger::after { opacity: 0; }
 
 /* ==========================================================================
