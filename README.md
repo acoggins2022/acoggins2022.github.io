@@ -19,11 +19,12 @@ The website is organized into a multi-page "hub and spoke" model:
     * `project-navigation.html`: A deep dive into the AWS-based Indoor Navigation System project.
     * `project-planner.html`: A detailed look at the Java Daily Planner desktop application.
     * `project-compressor.html`: A showcase of my personal Video Compressor GUI project.
-* **Interactive Playground (`playground.html`):** A page featuring hands-on web applications including a statistical calculator, Tic-Tac-Toe game, and ChoiceGrid decision-making tool.
+* **Interactive Playground (`playground.html`):** An interactive engineering lab featuring an Accessible Indoor Pathfinding Visualizer, an AWS VPC & CIDR Subnet Visualizer, ChoiceGrid decision-making tool, Statistical Calculator, and Tic-Tac-Toe game.
 
 ## Technologies Used
 
 * **Front-End:** HTML5, CSS3, JavaScript (ES6+)
+* **Data Visualization:** D3.js (v7) and Chart.js (used in ChoiceGrid)
 * **Design & Layout:** Modern CSS with Flexbox and Grid, CSS Custom Properties (variables), and responsive design principles
 * **Interactivity:** 
   * Intersection Observer API for scroll-based animations and active section highlighting
@@ -35,7 +36,7 @@ The website is organized into a multi-page "hub and spoke" model:
 ## Key Features
 
 ### Modern Web Development
-* **Dark/Light Mode Toggle:** Persistent theme switching with system preference detection
+* **Dark/Light Mode Toggle:** Dark-by-default theme with persistent light/dark switching via `localStorage` and a no-flash inline initialization script
 * **Progressive Enhancement:** CSS `:has()` selector and `accent-color` for modern browsers
 * **Performance Optimized:** Lazy loading, font preloading, and CLS prevention
 * **SEO Optimized:** Meta tags, Open Graph, Twitter Cards, and semantic HTML structure
@@ -47,9 +48,11 @@ The website is organized into a multi-page "hub and spoke" model:
 * **Reduced Motion Support:** Respects user's motion preferences
 
 ### Interactive Demonstrations
-* **Statistical Calculator:** Real-time statistical analysis with data visualization
+* **Accessible Indoor Pathfinding Visualizer:** Interactive grid floor-plan editor and graph search visualizer (A*, Dijkstra, BFS, Greedy Best-First) with an Accessible Mode that reroutes around stairs onto ramps/elevators
+* **AWS VPC & CIDR Subnet Visualizer:** Live IPv4 CIDR calculator with a 32-bit network/host bitmask breakdown, equal subnet splitter, IP membership checker, and AWS VPC mode accounting for 5 reserved IPs per subnet
+* **ChoiceGrid Decision-Maker:** Visual decision-making tool with weighted criteria scoring and D3.js treemap plus Chart.js bar and radar charts
+* **Statistical Calculator:** Instant max, min, average, median, and range calculations with input validation
 * **Tic-Tac-Toe Game:** Interactive game with score tracking and reset functionality
-* **ChoiceGrid Decision-Maker:** Visual decision-making tool with weighted criteria scoring and interactive charts
 
 ### Professional Presentation
 * **Consistent Design System:** Unified navigation, footer, and styling across all pages

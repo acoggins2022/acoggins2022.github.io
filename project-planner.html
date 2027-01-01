@@ -106,12 +106,12 @@
 
             <section class="project-details-section">
                 <h2>Project Overview</h2>
-                <p>"The application is a daily planner/calendar utilized to add, remove, edit, and organize events assigned by a registered user. The application has a main interface that allows users to track the events of the current day in detail and also view the title of various events occurring in the current week."</p>
+                <p>The application is a daily planner/calendar utilized to add, remove, edit, and organize events assigned by a registered user. The application has a main interface that allows users to track the events of the current day in detail and also view the title of various events occurring in the current week.</p>
             </section>
 
             <section class="project-details-section">
                 <h2>My Role &amp; Contributions</h2>
-                <p>As a key developer on the team, I was responsible for implementing core application logic and UI components using the Java Swing GUI toolkit. I focused on applying Object-Oriented Design principles to create a modular and maintainable codebase. My contributions included developing the strategy for the daily and monthly calendar views, implementing the event creation window, and ensuring data persistence through Java Serialization.</p>
+                <p>As a key developer on the team, I was responsible for implementing core application logic and UI components using Java 21 and the Swing GUI toolkit, built and packaged with Apache Maven. I focused on applying Object-Oriented Design principles to create a modular and maintainable codebase. My contributions included developing the strategy for the daily and monthly calendar views, implementing the event creation window, and ensuring data persistence through Java Serialization.</p>
             </section>
 
             <section class="project-details-section">
@@ -127,7 +127,7 @@
 
             <section class="project-details-section">
                 <h2>Application Architecture</h2>
-                <p>We designed the application using core OOP principles. A key part of the architecture was the implementation of the <strong>Strategy design pattern</strong> to handle the different calendar displays (daily, weekly, and monthly). The UML diagram below illustrates how this pattern allowed us to create interchangeable view strategies, making the code more modular and easier to extend.</p>
+                <p>Built on <strong>Java 21</strong> with <strong>Apache Maven</strong>, the application applies three core GoF Object-Oriented design patterns across dedicated packages: the <strong>Strategy pattern</strong> (<code>CalendarStrategy</code>) for interchangeable daily, weekly, and monthly calendar displays; the <strong>Composite pattern</strong> (<code>EventComposite</code>) for event structures and conflict checking; and the <strong>Decorator pattern</strong> (<code>CurrentDateDecorator</code>) for dynamically tracking the current day and week. The UML diagram below illustrates how the Strategy pattern decoupled the calendar view implementations.</p>
                 <img src="assets/planner-strategy-uml.png" alt="UML Diagram for the Calendar View Strategy Pattern" class="project-image" loading="lazy" decoding="async" width="1030" height="362">
             </section>
 
@@ -138,7 +138,7 @@
             </section>
 
             <div class="tech-tags">
-                <span>Java</span><span>Swing GUI</span><span>Object-Oriented Programming (OOP)</span><span>Java Serialization</span>
+                <span>Java 21</span><span>Maven</span><span>Swing GUI</span><span>OOP (Strategy, Composite, Decorator)</span><span>Java Serialization</span>
             </div>
             <div class="project-card-actions">
                 <a href="https://github.com/acoggins2022/COP4331_Project" target="_blank" rel="noopener noreferrer" class="btn-link">View on GitHub &rarr;</a>
@@ -151,15 +151,16 @@
     <!-- ============================================= -->
     <footer id="contact">
         <h2>Contact Me</h2>
-        <p>I'm currently seeking new opportunities. Please feel free to reach out!</p>
+        <p>Whether you're looking for a consultation with Coggins Creations, LLC or have a full-time opportunity in South Florida or remote, I'd love to connect.</p>
+        <p class="wip-notice">This portfolio is a living document, actively maintained and updated as I learn and build new things.</p>
         <div class="contact-links">
             <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Cogginsx64@gmail.com</a>
             <span aria-hidden="true">&nbsp;|&nbsp;</span>
-            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer nofollow" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer nofollow" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
             <span aria-hidden="true">&nbsp;|&nbsp;</span>
             <a href="https://github.com/acoggins2022" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-            <span aria-hidden="true">&nbsp;|&nbsp;</span>
-            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
         </div>
         <p class="privacy-notice">
             This site uses Google Analytics to understand traffic. No personal data is stored.
