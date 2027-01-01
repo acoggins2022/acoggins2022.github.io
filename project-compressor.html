@@ -115,21 +115,23 @@
                     <h2>Key Features</h2>
                     <ul>
                         <li><strong>Easy to Use:</strong> A clean graphical interface built with Tkinter for selecting input files and output locations.</li>
-                        <li><strong>Customizable Compression:</strong> Users can adjust video quality (CRF), resolution, and audio bitrate to meet their specific needs.</li>
-                        <li><strong>Speed Control:</strong> The application exposes FFmpeg's encoding presets to allow users to balance compression speed and final file size.</li>
-                        <li><strong>Standalone Application:</strong> Packaged into a single <code>.exe</code> file that runs on Windows without needing Python or FFmpeg installed separately.</li>
+                        <li><strong>H.264 / AAC Encoding &amp; Customizable Controls:</strong> Re-encodes video with <code>libx264</code> and audio with <code>aac</code>, letting users tune CRF quality, target resolution, FFmpeg encoding presets, and audio bitrate.</li>
+                        <li><strong>FFprobe Inspection &amp; Upscale Prevention:</strong> Analyzes source duration and native height via FFprobe before encoding, automatically retaining the original resolution whenever a higher target height is selected.</li>
+                        <li><strong>Multithreaded Progress Reporting:</strong> Runs FFmpeg in a background worker thread with queue-based UI polling so the window stays responsive while displaying real-time completion percentage and final file size.</li>
+                        <li><strong>Standalone PyInstaller Executable:</strong> Packaged with PyInstaller into a single Windows <code>.exe</code> that bundles FFmpeg and FFprobe with no separate Python or FFmpeg installation required.</li>
                     </ul>
                 </div>
 
                 <div class="project-details-section">
                     <h2>How to Use</h2>
-                    <p>The application is available for download on the project's GitHub page. Simply download the <code>VideoCompressor.exe</code> file from the latest release and run it. No installation is needed!</p>
+                    <p>Download <code>VideoCompressor.exe</code> directly from the <a href="https://github.com/acoggins2022/Python-Video-Compressor/releases/latest" target="_blank" rel="noopener noreferrer">latest GitHub release</a> and run it on Windows—no installation needed.</p>
                 </div>
 
                 <div class="tech-tags">
-                    <span>Python</span><span>Tkinter</span><span>FFmpeg</span>
+                    <span>Python</span><span>Tkinter</span><span>FFmpeg</span><span>FFprobe</span><span>PyInstaller</span>
                 </div>
                 <div class="project-card-actions">
+                    <a href="https://github.com/acoggins2022/Python-Video-Compressor/releases/latest" target="_blank" rel="noopener noreferrer" class="btn-link">Download Latest Release &rarr;</a>
                     <a href="https://github.com/acoggins2022/Python-Video-Compressor" target="_blank" rel="noopener noreferrer" class="btn-link">View on GitHub &rarr;</a>
                 </div>
             </article>
@@ -138,15 +140,16 @@
 
     <footer id="contact">
         <h2>Contact Me</h2>
-        <p>I'm currently seeking new opportunities. Please feel free to reach out!</p>
+        <p>Whether you're looking for a consultation with Coggins Creations, LLC or have a full-time opportunity in South Florida or remote, I'd love to connect.</p>
+        <p class="wip-notice">This portfolio is a living document, actively maintained and updated as I learn and build new things.</p>
         <div class="contact-links">
             <a href="mailto:Cogginsx64@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Cogginsx64@gmail.com</a>
             <span aria-hidden="true">&nbsp;|&nbsp;</span>
-            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <a href="https://linkedin.com/in/andrew-p-coggins" target="_blank" rel="noopener noreferrer nofollow" aria-label="LinkedIn profile (opens in a new tab)"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
+            <span aria-hidden="true">&nbsp;|&nbsp;</span>
+            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer nofollow" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
             <span aria-hidden="true">&nbsp;|&nbsp;</span>
             <a href="https://github.com/acoggins2022" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
-            <span aria-hidden="true">&nbsp;|&nbsp;</span>
-            <a href="https://profile.indeed.com/p/andrewc-e4l1d6g" target="_blank" rel="noopener noreferrer" aria-label="Indeed profile (opens in a new tab)"><i class="fas fa-info-circle" aria-hidden="true"></i> Indeed</a>
         </div>
         <p class="privacy-notice">
             This site uses Google Analytics to understand traffic. No personal data is stored.
